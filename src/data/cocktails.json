@@ -1,0 +1,1139 @@
+[
+  {
+    "id": "negroni",
+    "name": "Negroni",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over ice until well chilled, then strain over a large ice cube.",
+    "ingredients": [
+      { "id": "gin", "amount": "1 oz" },
+      { "id": "sweet_vermouth", "amount": "1 oz" },
+      { "id": "campari", "amount": "1 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["bitter", "boozy", "classic", "aperitif"]
+  },
+  {
+    "id": "martini",
+    "name": "Dry Martini",
+    "glass": "Nick & Nora",
+    "method": "Stir all ingredients over ice until icy cold, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2.5 oz" },
+      { "id": "dry_vermouth", "amount": "0.5 oz" },
+      { "id": "orange_bitters", "amount": "1 dash" }
+    ],
+    "garnish": "Lemon twist or olive",
+    "tags": ["boozy", "dry", "classic"]
+  },
+  {
+    "id": "dirty_martini",
+    "name": "Dirty Martini",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2.5 oz", "alternatives": ["vodka"] },
+      { "id": "dry_vermouth", "amount": "0.5 oz" },
+      { "id": "olive_brine", "amount": "0.5 oz" }
+    ],
+    "garnish": "Olives",
+    "tags": ["savory", "boozy", "classic"]
+  },
+  {
+    "id": "gin_and_tonic",
+    "name": "Gin & Tonic",
+    "glass": "Highball",
+    "method": "Build gin over plenty of ice, top with tonic water, and stir gently once.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "tonic_water", "amount": "4 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["refreshing", "bubbly", "easy", "classic"]
+  },
+  {
+    "id": "tom_collins",
+    "name": "Tom Collins",
+    "glass": "Highball",
+    "method": "Shake gin, lemon juice, and simple syrup with ice, strain into an ice-filled glass, and top with club soda.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "lemon_juice", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.5 oz" },
+      { "id": "club_soda", "amount": "2 oz" }
+    ],
+    "garnish": "Lemon wheel and cherry",
+    "tags": ["refreshing", "citrus", "bubbly", "classic"]
+  },
+  {
+    "id": "gimlet",
+    "name": "Gimlet",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["citrus", "sour", "classic"]
+  },
+  {
+    "id": "bees_knees",
+    "name": "Bee's Knees",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "honey_syrup", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["citrus", "sour", "prohibition", "classic"]
+  },
+  {
+    "id": "french_75",
+    "name": "French 75",
+    "glass": "Flute",
+    "method": "Shake gin, lemon juice, and simple syrup with ice, strain into a chilled flute, and top with prosecco.",
+    "ingredients": [
+      { "id": "gin", "amount": "1 oz" },
+      { "id": "lemon_juice", "amount": "0.5 oz" },
+      { "id": "simple_syrup", "amount": "0.5 oz" },
+      { "id": "prosecco", "amount": "3 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["bubbly", "citrus", "celebratory", "classic"]
+  },
+  {
+    "id": "last_word",
+    "name": "Last Word",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "0.75 oz" },
+      { "id": "green_chartreuse", "amount": "0.75 oz" },
+      { "id": "maraschino_liqueur", "amount": "0.75 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Maraschino cherry",
+    "tags": ["herbal", "citrus", "equal-parts", "classic"]
+  },
+  {
+    "id": "aviation",
+    "name": "Aviation",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "maraschino_liqueur", "amount": "0.5 oz" },
+      { "id": "creme_de_violette", "amount": "0.25 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Maraschino cherry",
+    "tags": ["floral", "citrus", "classic"]
+  },
+  {
+    "id": "corpse_reviver_no_2",
+    "name": "Corpse Reviver No. 2",
+    "glass": "Coupe",
+    "method": "Rinse a chilled glass with absinthe. Shake remaining ingredients with ice and double strain into the glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "0.75 oz" },
+      { "id": "cointreau", "amount": "0.75 oz" },
+      { "id": "lillet_blanc", "amount": "0.75 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "absinthe", "amount": "1 rinse" }
+    ],
+    "garnish": "Lemon peel",
+    "tags": ["citrus", "herbal", "equal-parts", "classic"]
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until very cold, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "vodka", "amount": "0.75 oz" },
+      { "id": "lillet_blanc", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["boozy", "dry", "classic"]
+  },
+  {
+    "id": "clover_club",
+    "name": "Clover Club",
+    "glass": "Coupe",
+    "method": "Dry shake all ingredients without ice to emulsify, then shake with ice and double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "grenadine", "amount": "0.5 oz" },
+      { "id": "egg_white", "amount": "0.75 oz" }
+    ],
+    "garnish": "Fresh raspberries",
+    "tags": ["silky", "sour", "fruity", "classic"]
+  },
+  {
+    "id": "southside",
+    "name": "Southside",
+    "glass": "Coupe",
+    "method": "Gently muddle mint with simple syrup, add remaining ingredients and ice, shake well, and double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" },
+      { "id": "fresh_mint", "amount": "6 leaves" }
+    ],
+    "garnish": "Mint leaf",
+    "tags": ["refreshing", "herbal", "citrus", "classic"]
+  },
+  {
+    "id": "white_lady",
+    "name": "White Lady",
+    "glass": "Coupe",
+    "method": "Dry shake all ingredients without ice, then shake hard with ice and double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "cointreau", "amount": "0.75 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "egg_white", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["silky", "citrus", "sour", "classic"]
+  },
+  {
+    "id": "hanky_panky",
+    "name": "Hanky Panky",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "1.5 oz" },
+      { "id": "sweet_vermouth", "amount": "1.5 oz" },
+      { "id": "fernet_branca", "amount": "0.25 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["boozy", "herbal", "bitter", "classic"]
+  },
+  {
+    "id": "alaska",
+    "name": "Alaska",
+    "glass": "Nick & Nora",
+    "method": "Stir all ingredients over ice until very cold, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "yellow_chartreuse", "amount": "0.75 oz" },
+      { "id": "orange_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["boozy", "herbal", "classic"]
+  },
+  {
+    "id": "twentieth_century",
+    "name": "Twentieth Century",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "1.5 oz" },
+      { "id": "lillet_blanc", "amount": "0.75 oz" },
+      { "id": "creme_de_cacao", "amount": "0.5 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["citrus", "dessert", "classic"]
+  },
+  {
+    "id": "french_gimlet",
+    "name": "French Gimlet",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "st_germain", "amount": "1 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["floral", "citrus", "modern-classic"]
+  },
+  {
+    "id": "gin_fizz",
+    "name": "Gin Fizz",
+    "glass": "Highball",
+    "method": "Dry shake gin, lemon juice, simple syrup, and egg white, then shake with ice, strain into an un-iced glass, and top with club soda.",
+    "ingredients": [
+      { "id": "gin", "amount": "2 oz" },
+      { "id": "lemon_juice", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" },
+      { "id": "egg_white", "amount": "0.75 oz" },
+      { "id": "club_soda", "amount": "2 oz" }
+    ],
+    "garnish": "None",
+    "tags": ["silky", "bubbly", "citrus", "classic"]
+  },
+  {
+    "id": "bijou",
+    "name": "Bijou",
+    "glass": "Nick & Nora",
+    "method": "Stir all ingredients over ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "gin", "amount": "1 oz" },
+      { "id": "sweet_vermouth", "amount": "1 oz" },
+      { "id": "green_chartreuse", "amount": "1 oz" },
+      { "id": "orange_bitters", "amount": "1 dash" }
+    ],
+    "garnish": "Maraschino cherry",
+    "tags": ["boozy", "herbal", "equal-parts", "classic"]
+  },
+  {
+    "id": "old_fashioned",
+    "name": "Old Fashioned",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over a large ice cube until chilled and properly diluted.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "2 oz", "alternatives": ["rye_whiskey"] },
+      { "id": "demerara_syrup", "amount": "0.25 oz", "alternatives": ["simple_syrup"] },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["boozy", "classic", "spirit-forward"]
+  },
+  {
+    "id": "manhattan",
+    "name": "Manhattan",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "2 oz", "alternatives": ["bourbon"] },
+      { "id": "sweet_vermouth", "amount": "1 oz" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Brandied cherry",
+    "tags": ["boozy", "classic", "spirit-forward"]
+  },
+  {
+    "id": "boulevardier",
+    "name": "Boulevardier",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over ice until chilled, then strain over a large ice cube.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "1.5 oz", "alternatives": ["rye_whiskey"] },
+      { "id": "sweet_vermouth", "amount": "1 oz" },
+      { "id": "campari", "amount": "1 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["bitter", "boozy", "classic", "aperitif"]
+  },
+  {
+    "id": "whiskey_sour",
+    "name": "Whiskey Sour",
+    "glass": "Rocks",
+    "method": "Dry shake all ingredients without ice, then shake hard with ice and strain over fresh ice.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "2 oz", "alternatives": ["rye_whiskey"] },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" },
+      { "id": "egg_white", "amount": "0.75 oz" }
+    ],
+    "garnish": "Angostura bitters drops and cherry",
+    "tags": ["sour", "silky", "citrus", "classic"]
+  },
+  {
+    "id": "paper_plane",
+    "name": "Paper Plane",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "0.75 oz" },
+      { "id": "aperol", "amount": "0.75 oz" },
+      { "id": "amaro_nonino", "amount": "0.75 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "None",
+    "tags": ["bitter", "citrus", "equal-parts", "modern-classic"]
+  },
+  {
+    "id": "gold_rush",
+    "name": "Gold Rush",
+    "glass": "Rocks",
+    "method": "Shake all ingredients with ice until well chilled, then strain over a large ice cube.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "2 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "honey_syrup", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lemon peel",
+    "tags": ["sour", "citrus", "modern-classic"]
+  },
+  {
+    "id": "mint_julep",
+    "name": "Mint Julep",
+    "glass": "Julep Cup",
+    "method": "Lightly muddle mint and simple syrup in the cup, add bourbon, pack with crushed ice, and stir until frosty.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "2.5 oz" },
+      { "id": "simple_syrup", "amount": "0.5 oz" },
+      { "id": "fresh_mint", "amount": "8 leaves" }
+    ],
+    "garnish": "Mint bouquet",
+    "tags": ["refreshing", "herbal", "boozy", "classic"]
+  },
+  {
+    "id": "sazerac",
+    "name": "Sazerac",
+    "glass": "Rocks",
+    "method": "Rinse a chilled glass with absinthe. Stir remaining ingredients with ice and strain neat into the rinsed glass.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "2 oz", "alternatives": ["cognac"] },
+      { "id": "demerara_syrup", "amount": "0.25 oz", "alternatives": ["simple_syrup"] },
+      { "id": "peychauds_bitters", "amount": "3 dashes" },
+      { "id": "absinthe", "amount": "1 rinse" }
+    ],
+    "garnish": "Lemon peel expressed and discarded",
+    "tags": ["boozy", "herbal", "spirit-forward", "classic"]
+  },
+  {
+    "id": "vieux_carre",
+    "name": "Vieux Carré",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over ice until chilled, then strain over a large ice cube.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "0.75 oz" },
+      { "id": "cognac", "amount": "0.75 oz" },
+      { "id": "sweet_vermouth", "amount": "0.75 oz" },
+      { "id": "benedictine", "amount": "0.25 oz" },
+      { "id": "peychauds_bitters", "amount": "2 dashes" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Lemon peel",
+    "tags": ["boozy", "complex", "spirit-forward", "classic"]
+  },
+  {
+    "id": "toronto",
+    "name": "Toronto",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "2 oz" },
+      { "id": "fernet_branca", "amount": "0.25 oz" },
+      { "id": "demerara_syrup", "amount": "0.25 oz", "alternatives": ["simple_syrup"] },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["boozy", "herbal", "bitter", "classic"]
+  },
+  {
+    "id": "black_manhattan",
+    "name": "Black Manhattan",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "2 oz", "alternatives": ["bourbon"] },
+      { "id": "amaro_montenegro", "amount": "1 oz" },
+      { "id": "angostura_bitters", "amount": "1 dash" },
+      { "id": "orange_bitters", "amount": "1 dash" }
+    ],
+    "garnish": "Brandied cherry",
+    "tags": ["boozy", "bitter", "modern-classic"]
+  },
+  {
+    "id": "brown_derby",
+    "name": "Brown Derby",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "2 oz" },
+      { "id": "grapefruit_juice", "amount": "1 oz" },
+      { "id": "honey_syrup", "amount": "0.5 oz" }
+    ],
+    "garnish": "Grapefruit peel",
+    "tags": ["citrus", "sour", "classic"]
+  },
+  {
+    "id": "ward_eight",
+    "name": "Ward Eight",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "2 oz" },
+      { "id": "lemon_juice", "amount": "0.5 oz" },
+      { "id": "orange_juice", "amount": "0.5 oz" },
+      { "id": "grenadine", "amount": "0.5 oz" }
+    ],
+    "garnish": "Brandied cherry",
+    "tags": ["citrus", "fruity", "classic"]
+  },
+  {
+    "id": "final_ward",
+    "name": "Final Ward",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "0.75 oz" },
+      { "id": "green_chartreuse", "amount": "0.75 oz" },
+      { "id": "maraschino_liqueur", "amount": "0.75 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["herbal", "citrus", "equal-parts", "modern-classic"]
+  },
+  {
+    "id": "rob_roy",
+    "name": "Rob Roy",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "scotch", "amount": "2 oz" },
+      { "id": "sweet_vermouth", "amount": "0.75 oz" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Brandied cherry",
+    "tags": ["boozy", "spirit-forward", "classic"]
+  },
+  {
+    "id": "godfather",
+    "name": "Godfather",
+    "glass": "Rocks",
+    "method": "Stir scotch and amaretto over a large ice cube until chilled.",
+    "ingredients": [
+      { "id": "scotch", "amount": "2 oz", "alternatives": ["bourbon"] },
+      { "id": "amaretto", "amount": "0.75 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["boozy", "nutty", "easy", "classic"]
+  },
+  {
+    "id": "bobby_burns",
+    "name": "Bobby Burns",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "scotch", "amount": "2 oz" },
+      { "id": "sweet_vermouth", "amount": "0.75 oz" },
+      { "id": "benedictine", "amount": "0.25 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["boozy", "herbal", "classic"]
+  },
+  {
+    "id": "irish_mule",
+    "name": "Irish Mule",
+    "glass": "Copper Mug",
+    "method": "Build whiskey and lime juice over ice, top with ginger beer, and stir gently.",
+    "ingredients": [
+      { "id": "irish_whiskey", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" },
+      { "id": "ginger_beer", "amount": "4 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["refreshing", "spicy", "bubbly", "easy"]
+  },
+  {
+    "id": "irish_maid",
+    "name": "Irish Maid",
+    "glass": "Rocks",
+    "method": "Shake all ingredients with ice until well chilled, then strain over fresh ice.",
+    "ingredients": [
+      { "id": "irish_whiskey", "amount": "2 oz" },
+      { "id": "st_germain", "amount": "0.5 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "simple_syrup", "amount": "0.5 oz" }
+    ],
+    "garnish": "Cucumber slice",
+    "tags": ["refreshing", "floral", "citrus", "modern-classic"]
+  },
+  {
+    "id": "tipperary",
+    "name": "Tipperary",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "irish_whiskey", "amount": "1.5 oz" },
+      { "id": "sweet_vermouth", "amount": "1 oz" },
+      { "id": "green_chartreuse", "amount": "0.5 oz" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["boozy", "herbal", "classic"]
+  },
+  {
+    "id": "monte_carlo",
+    "name": "Monte Carlo",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over ice until chilled, then strain over a large ice cube.",
+    "ingredients": [
+      { "id": "rye_whiskey", "amount": "2 oz", "alternatives": ["bourbon"] },
+      { "id": "benedictine", "amount": "0.5 oz" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Lemon peel",
+    "tags": ["boozy", "herbal", "spirit-forward", "classic"]
+  },
+  {
+    "id": "whiskey_ginger",
+    "name": "Whiskey Ginger",
+    "glass": "Highball",
+    "method": "Build whiskey over ice, top with ginger ale, and stir gently.",
+    "ingredients": [
+      { "id": "bourbon", "amount": "2 oz", "alternatives": ["rye_whiskey", "irish_whiskey"] },
+      { "id": "ginger_ale", "amount": "4 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["easy", "refreshing", "bubbly"]
+  },
+  {
+    "id": "daiquiri",
+    "name": "Daiquiri",
+    "glass": "Coupe",
+    "method": "Shake all ingredients vigorously with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "white_rum", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["citrus", "sour", "refreshing", "classic"]
+  },
+  {
+    "id": "mojito",
+    "name": "Mojito",
+    "glass": "Highball",
+    "method": "Gently muddle mint with simple syrup and lime juice, add rum and ice, top with club soda, and stir gently.",
+    "ingredients": [
+      { "id": "white_rum", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" },
+      { "id": "fresh_mint", "amount": "8 leaves" },
+      { "id": "club_soda", "amount": "2 oz" }
+    ],
+    "garnish": "Mint sprig and lime wheel",
+    "tags": ["refreshing", "herbal", "bubbly", "classic"]
+  },
+  {
+    "id": "hemingway_daiquiri",
+    "name": "Hemingway Daiquiri",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "white_rum", "amount": "2 oz" },
+      { "id": "maraschino_liqueur", "amount": "0.5 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" },
+      { "id": "grapefruit_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["citrus", "tart", "classic"]
+  },
+  {
+    "id": "mai_tai",
+    "name": "Mai Tai",
+    "glass": "Rocks",
+    "method": "Shake all ingredients with ice and strain into a glass filled with crushed ice.",
+    "ingredients": [
+      { "id": "aged_rum", "amount": "2 oz", "alternatives": ["dark_rum"] },
+      { "id": "dry_curacao", "amount": "0.5 oz", "alternatives": ["cointreau"] },
+      { "id": "lime_juice", "amount": "0.75 oz" },
+      { "id": "orgeat", "amount": "0.5 oz" }
+    ],
+    "garnish": "Mint sprig and spent lime shell",
+    "tags": ["tiki", "nutty", "citrus", "classic"]
+  },
+  {
+    "id": "dark_and_stormy",
+    "name": "Dark 'n' Stormy",
+    "glass": "Highball",
+    "method": "Fill a glass with ice, add ginger beer and lime juice, then float dark rum on top.",
+    "ingredients": [
+      { "id": "dark_rum", "amount": "2 oz" },
+      { "id": "ginger_beer", "amount": "4 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["spicy", "refreshing", "bubbly", "classic"]
+  },
+  {
+    "id": "cuba_libre",
+    "name": "Cuba Libre",
+    "glass": "Highball",
+    "method": "Build rum and lime juice over ice, top with cola, and stir gently.",
+    "ingredients": [
+      { "id": "white_rum", "amount": "2 oz", "alternatives": ["dark_rum", "aged_rum"] },
+      { "id": "cola", "amount": "4 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["easy", "bubbly", "classic"]
+  },
+  {
+    "id": "pina_colada",
+    "name": "Piña Colada",
+    "glass": "Hurricane",
+    "method": "Shake all ingredients vigorously with ice (or blend with crushed ice) and pour into a chilled glass.",
+    "ingredients": [
+      { "id": "white_rum", "amount": "2 oz", "alternatives": ["aged_rum"] },
+      { "id": "pineapple_juice", "amount": "2 oz" },
+      { "id": "coconut_cream", "amount": "1.5 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Pineapple wedge",
+    "tags": ["tropical", "creamy", "tiki", "classic"]
+  },
+  {
+    "id": "painkiller",
+    "name": "Painkiller",
+    "glass": "Hurricane",
+    "method": "Shake all ingredients with ice and strain over crushed ice.",
+    "ingredients": [
+      { "id": "dark_rum", "amount": "2 oz", "alternatives": ["aged_rum"] },
+      { "id": "pineapple_juice", "amount": "4 oz" },
+      { "id": "orange_juice", "amount": "1 oz" },
+      { "id": "coconut_cream", "amount": "1 oz" }
+    ],
+    "garnish": "Grated nutmeg and pineapple wedge",
+    "tags": ["tropical", "creamy", "tiki", "classic"]
+  },
+  {
+    "id": "jungle_bird",
+    "name": "Jungle Bird",
+    "glass": "Rocks",
+    "method": "Shake all ingredients with ice until chilled, then strain over fresh ice.",
+    "ingredients": [
+      { "id": "dark_rum", "amount": "1.5 oz", "alternatives": ["aged_rum"] },
+      { "id": "campari", "amount": "0.75 oz" },
+      { "id": "pineapple_juice", "amount": "1.5 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" },
+      { "id": "demerara_syrup", "amount": "0.5 oz", "alternatives": ["simple_syrup"] }
+    ],
+    "garnish": "Pineapple frond",
+    "tags": ["tiki", "bitter", "tropical", "modern-classic"]
+  },
+  {
+    "id": "el_presidente",
+    "name": "El Presidente",
+    "glass": "Coupe",
+    "method": "Stir all ingredients over ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "white_rum", "amount": "1.5 oz", "alternatives": ["aged_rum"] },
+      { "id": "dry_vermouth", "amount": "0.75 oz" },
+      { "id": "dry_curacao", "amount": "0.5 oz", "alternatives": ["cointreau"] },
+      { "id": "grenadine", "amount": "0.25 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["boozy", "spirit-forward", "classic"]
+  },
+  {
+    "id": "old_cuban",
+    "name": "Old Cuban",
+    "glass": "Coupe",
+    "method": "Shake rum, lime juice, simple syrup, mint, and bitters with ice, double strain into a chilled glass, and top with prosecco.",
+    "ingredients": [
+      { "id": "aged_rum", "amount": "1.5 oz", "alternatives": ["dark_rum"] },
+      { "id": "lime_juice", "amount": "0.75 oz" },
+      { "id": "simple_syrup", "amount": "1 oz" },
+      { "id": "fresh_mint", "amount": "6 leaves" },
+      { "id": "angostura_bitters", "amount": "2 dashes" },
+      { "id": "prosecco", "amount": "2 oz" }
+    ],
+    "garnish": "Mint leaf",
+    "tags": ["bubbly", "herbal", "celebratory", "modern-classic"]
+  },
+  {
+    "id": "caipirinha",
+    "name": "Caipirinha",
+    "glass": "Rocks",
+    "method": "Combine cachaça, lime juice, and simple syrup over cracked ice and stir vigorously.",
+    "ingredients": [
+      { "id": "cachaca", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lime wedges",
+    "tags": ["citrus", "refreshing", "classic"]
+  },
+  {
+    "id": "margarita",
+    "name": "Margarita",
+    "glass": "Rocks",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a salt-rimmed glass over fresh ice.",
+    "ingredients": [
+      { "id": "tequila_blanco", "amount": "2 oz", "alternatives": ["tequila_reposado"] },
+      { "id": "cointreau", "amount": "0.75 oz", "alternatives": ["dry_curacao"] },
+      { "id": "lime_juice", "amount": "1 oz" },
+      { "id": "agave_syrup", "amount": "0.25 oz", "alternatives": ["simple_syrup"] }
+    ],
+    "garnish": "Salt rim and lime wheel",
+    "tags": ["citrus", "sour", "refreshing", "classic"]
+  },
+  {
+    "id": "tommys_margarita",
+    "name": "Tommy's Margarita",
+    "glass": "Rocks",
+    "method": "Shake all ingredients vigorously with ice, then strain over fresh ice.",
+    "ingredients": [
+      { "id": "tequila_reposado", "amount": "2 oz", "alternatives": ["tequila_blanco"] },
+      { "id": "lime_juice", "amount": "1 oz" },
+      { "id": "agave_syrup", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["citrus", "sour", "modern-classic"]
+  },
+  {
+    "id": "paloma",
+    "name": "Paloma",
+    "glass": "Highball",
+    "method": "Build tequila, grapefruit juice, and lime juice over ice, top with club soda, and stir gently.",
+    "ingredients": [
+      { "id": "tequila_blanco", "amount": "2 oz", "alternatives": ["tequila_reposado"] },
+      { "id": "grapefruit_juice", "amount": "3 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" },
+      { "id": "club_soda", "amount": "2 oz" }
+    ],
+    "garnish": "Salt rim and grapefruit wedge",
+    "tags": ["refreshing", "citrus", "bubbly", "classic"]
+  },
+  {
+    "id": "tequila_sunrise",
+    "name": "Tequila Sunrise",
+    "glass": "Highball",
+    "method": "Pour tequila and orange juice over ice, then slowly drizzle grenadine down the inside of the glass.",
+    "ingredients": [
+      { "id": "tequila_blanco", "amount": "2 oz" },
+      { "id": "orange_juice", "amount": "4 oz" },
+      { "id": "grenadine", "amount": "0.5 oz" }
+    ],
+    "garnish": "Orange slice and cherry",
+    "tags": ["fruity", "sweet", "easy", "classic"]
+  },
+  {
+    "id": "el_diablo",
+    "name": "El Diablo",
+    "glass": "Highball",
+    "method": "Shake tequila, crème de cassis, and lime juice with ice, strain into an ice-filled glass, and top with ginger beer.",
+    "ingredients": [
+      { "id": "tequila_reposado", "amount": "1.5 oz", "alternatives": ["tequila_blanco"] },
+      { "id": "creme_de_cassis", "amount": "0.5 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" },
+      { "id": "ginger_beer", "amount": "3 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["spicy", "fruity", "bubbly", "classic"]
+  },
+  {
+    "id": "naked_and_famous",
+    "name": "Naked and Famous",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "mezcal", "amount": "0.75 oz" },
+      { "id": "aperol", "amount": "0.75 oz" },
+      { "id": "yellow_chartreuse", "amount": "0.75 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "None",
+    "tags": ["smoky", "herbal", "equal-parts", "modern-classic"]
+  },
+  {
+    "id": "oaxaca_old_fashioned",
+    "name": "Oaxaca Old Fashioned",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over a large ice cube until chilled and diluted.",
+    "ingredients": [
+      { "id": "tequila_reposado", "amount": "1.5 oz" },
+      { "id": "mezcal", "amount": "0.5 oz" },
+      { "id": "agave_syrup", "amount": "0.25 oz" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Flamed orange peel",
+    "tags": ["smoky", "boozy", "spirit-forward", "modern-classic"]
+  },
+  {
+    "id": "mezcal_negroni",
+    "name": "Mezcal Negroni",
+    "glass": "Rocks",
+    "method": "Stir all ingredients over ice until chilled, then strain over a large ice cube.",
+    "ingredients": [
+      { "id": "mezcal", "amount": "1 oz" },
+      { "id": "sweet_vermouth", "amount": "1 oz" },
+      { "id": "campari", "amount": "1 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["smoky", "bitter", "boozy", "modern-classic"]
+  },
+  {
+    "id": "division_bell",
+    "name": "Division Bell",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "mezcal", "amount": "1 oz" },
+      { "id": "aperol", "amount": "0.75 oz" },
+      { "id": "maraschino_liqueur", "amount": "0.5 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Grapefruit twist",
+    "tags": ["smoky", "bitter", "citrus", "modern-classic"]
+  },
+  {
+    "id": "ultima_palabra",
+    "name": "Última Palabra",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "mezcal", "amount": "0.75 oz" },
+      { "id": "green_chartreuse", "amount": "0.75 oz" },
+      { "id": "maraschino_liqueur", "amount": "0.75 oz" },
+      { "id": "lime_juice", "amount": "0.75 oz" },
+      { "id": "pineapple_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Lime wheel",
+    "tags": ["smoky", "herbal", "tropical", "modern-classic"]
+  },
+  {
+    "id": "moscow_mule",
+    "name": "Moscow Mule",
+    "glass": "Copper Mug",
+    "method": "Build vodka and lime juice over ice, top with ginger beer, and stir gently.",
+    "ingredients": [
+      { "id": "vodka", "amount": "2 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" },
+      { "id": "ginger_beer", "amount": "4 oz" }
+    ],
+    "garnish": "Lime wedge and mint sprig",
+    "tags": ["refreshing", "spicy", "bubbly", "classic"]
+  },
+  {
+    "id": "cosmopolitan",
+    "name": "Cosmopolitan",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "vodka", "amount": "1.5 oz" },
+      { "id": "cointreau", "amount": "0.75 oz" },
+      { "id": "cranberry_juice", "amount": "0.75 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Orange peel",
+    "tags": ["tart", "fruity", "citrus", "modern-classic"]
+  },
+  {
+    "id": "espresso_martini",
+    "name": "Espresso Martini",
+    "glass": "Coupe",
+    "method": "Shake all ingredients vigorously with ice to build a rich foam, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "vodka", "amount": "2 oz" },
+      { "id": "coffee_liqueur", "amount": "0.5 oz" },
+      { "id": "espresso", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.25 oz" }
+    ],
+    "garnish": "3 coffee beans",
+    "tags": ["coffee", "caffeinated", "modern-classic"]
+  },
+  {
+    "id": "white_russian",
+    "name": "White Russian",
+    "glass": "Rocks",
+    "method": "Pour vodka and coffee liqueur over ice, stir briefly, and float heavy cream on top.",
+    "ingredients": [
+      { "id": "vodka", "amount": "2 oz" },
+      { "id": "coffee_liqueur", "amount": "1 oz" },
+      { "id": "heavy_cream", "amount": "1 oz" }
+    ],
+    "garnish": "None",
+    "tags": ["creamy", "coffee", "dessert", "classic"]
+  },
+  {
+    "id": "black_russian",
+    "name": "Black Russian",
+    "glass": "Rocks",
+    "method": "Build vodka and coffee liqueur over ice and stir gently.",
+    "ingredients": [
+      { "id": "vodka", "amount": "2 oz" },
+      { "id": "coffee_liqueur", "amount": "1 oz" }
+    ],
+    "garnish": "None",
+    "tags": ["coffee", "boozy", "easy", "classic"]
+  },
+  {
+    "id": "screwdriver",
+    "name": "Screwdriver",
+    "glass": "Highball",
+    "method": "Build vodka over ice, top with orange juice, and stir.",
+    "ingredients": [
+      { "id": "vodka", "amount": "2 oz" },
+      { "id": "orange_juice", "amount": "4 oz" }
+    ],
+    "garnish": "Orange slice",
+    "tags": ["easy", "citrus", "brunch", "classic"]
+  },
+  {
+    "id": "sea_breeze",
+    "name": "Sea Breeze",
+    "glass": "Highball",
+    "method": "Build all ingredients over ice and stir gently.",
+    "ingredients": [
+      { "id": "vodka", "amount": "1.5 oz" },
+      { "id": "cranberry_juice", "amount": "3 oz" },
+      { "id": "grapefruit_juice", "amount": "1.5 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["refreshing", "tart", "fruity", "easy"]
+  },
+  {
+    "id": "vodka_soda",
+    "name": "Vodka Soda",
+    "glass": "Highball",
+    "method": "Build vodka and lime juice over ice, top with club soda, and stir gently.",
+    "ingredients": [
+      { "id": "vodka", "amount": "2 oz" },
+      { "id": "club_soda", "amount": "4 oz" },
+      { "id": "lime_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["easy", "refreshing", "bubbly", "low-cal"]
+  },
+  {
+    "id": "sidecar",
+    "name": "Sidecar",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a sugar-rimmed glass.",
+    "ingredients": [
+      { "id": "cognac", "amount": "2 oz" },
+      { "id": "cointreau", "amount": "0.75 oz", "alternatives": ["dry_curacao"] },
+      { "id": "lemon_juice", "amount": "0.75 oz" }
+    ],
+    "garnish": "Sugar rim and orange twist",
+    "tags": ["citrus", "sour", "classic"]
+  },
+  {
+    "id": "brandy_alexander",
+    "name": "Brandy Alexander",
+    "glass": "Coupe",
+    "method": "Shake all ingredients hard with ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "cognac", "amount": "1.5 oz" },
+      { "id": "creme_de_cacao", "amount": "1 oz" },
+      { "id": "heavy_cream", "amount": "1 oz" }
+    ],
+    "garnish": "Grated nutmeg",
+    "tags": ["creamy", "dessert", "classic"]
+  },
+  {
+    "id": "between_the_sheets",
+    "name": "Between the Sheets",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then strain into a chilled glass.",
+    "ingredients": [
+      { "id": "cognac", "amount": "1 oz" },
+      { "id": "white_rum", "amount": "1 oz" },
+      { "id": "cointreau", "amount": "1 oz", "alternatives": ["dry_curacao"] },
+      { "id": "lemon_juice", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["boozy", "citrus", "classic"]
+  },
+  {
+    "id": "champs_elysees",
+    "name": "Champs-Élysées",
+    "glass": "Coupe",
+    "method": "Shake all ingredients with ice until well chilled, then double strain into a chilled glass.",
+    "ingredients": [
+      { "id": "cognac", "amount": "2 oz" },
+      { "id": "green_chartreuse", "amount": "0.5 oz" },
+      { "id": "lemon_juice", "amount": "0.75 oz" },
+      { "id": "simple_syrup", "amount": "0.5 oz" },
+      { "id": "angostura_bitters", "amount": "2 dashes" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["herbal", "citrus", "classic"]
+  },
+  {
+    "id": "aperol_spritz",
+    "name": "Aperol Spritz",
+    "glass": "Wine",
+    "method": "Fill a wine glass with ice, add prosecco, then Aperol, then club soda, and stir gently once.",
+    "ingredients": [
+      { "id": "aperol", "amount": "2 oz" },
+      { "id": "prosecco", "amount": "3 oz" },
+      { "id": "club_soda", "amount": "1 oz" }
+    ],
+    "garnish": "Orange slice",
+    "tags": ["bubbly", "aperitif", "refreshing", "low-abv"]
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "glass": "Highball",
+    "method": "Build Campari and sweet vermouth over ice, top with club soda, and stir gently.",
+    "ingredients": [
+      { "id": "campari", "amount": "1.5 oz" },
+      { "id": "sweet_vermouth", "amount": "1.5 oz" },
+      { "id": "club_soda", "amount": "2 oz" }
+    ],
+    "garnish": "Orange slice",
+    "tags": ["bitter", "aperitif", "bubbly", "low-abv", "classic"]
+  },
+  {
+    "id": "hugo_spritz",
+    "name": "Hugo Spritz",
+    "glass": "Wine",
+    "method": "Lightly slap mint leaves and add to an ice-filled wine glass with St-Germain, top with prosecco and club soda, and stir gently.",
+    "ingredients": [
+      { "id": "st_germain", "amount": "1.5 oz" },
+      { "id": "prosecco", "amount": "3 oz" },
+      { "id": "club_soda", "amount": "1 oz" },
+      { "id": "fresh_mint", "amount": "6 leaves" }
+    ],
+    "garnish": "Mint sprig and lime wheel",
+    "tags": ["floral", "bubbly", "refreshing", "low-abv"]
+  },
+  {
+    "id": "kir_royale",
+    "name": "Kir Royale",
+    "glass": "Flute",
+    "method": "Pour crème de cassis into a chilled flute and top gently with prosecco.",
+    "ingredients": [
+      { "id": "creme_de_cassis", "amount": "0.5 oz" },
+      { "id": "prosecco", "amount": "4.5 oz" }
+    ],
+    "garnish": "Lemon twist",
+    "tags": ["bubbly", "fruity", "aperitif", "easy", "classic"]
+  },
+  {
+    "id": "amaretto_sour",
+    "name": "Amaretto Sour",
+    "glass": "Rocks",
+    "method": "Dry shake all ingredients without ice, then shake hard with ice and strain over fresh ice.",
+    "ingredients": [
+      { "id": "amaretto", "amount": "1.5 oz" },
+      { "id": "bourbon", "amount": "0.75 oz" },
+      { "id": "lemon_juice", "amount": "1 oz" },
+      { "id": "simple_syrup", "amount": "0.25 oz" },
+      { "id": "egg_white", "amount": "0.5 oz" }
+    ],
+    "garnish": "Lemon peel and brandied cherry",
+    "tags": ["nutty", "sour", "silky", "modern-classic"]
+  },
+  {
+    "id": "garibaldi",
+    "name": "Garibaldi",
+    "glass": "Highball",
+    "method": "Build Campari over ice and top with freshly aerated orange juice.",
+    "ingredients": [
+      { "id": "campari", "amount": "1.5 oz" },
+      { "id": "orange_juice", "amount": "4 oz" }
+    ],
+    "garnish": "Orange wedge",
+    "tags": ["bitter", "citrus", "aperitif", "low-abv", "easy"]
+  },
+  {
+    "id": "fernet_con_coca",
+    "name": "Fernet con Coca",
+    "glass": "Highball",
+    "method": "Build Fernet-Branca over ice, top with cola, and stir gently.",
+    "ingredients": [
+      { "id": "fernet_branca", "amount": "2 oz" },
+      { "id": "cola", "amount": "4 oz" }
+    ],
+    "garnish": "Lime wedge",
+    "tags": ["herbal", "bitter", "bubbly", "easy"]
+  }
+]
