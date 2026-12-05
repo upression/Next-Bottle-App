@@ -28,6 +28,19 @@ const LEVEL_OPTIONS = [
   },
 ];
 
+function formatBottleDisplayName(bottle) {
+  if (!bottle) return '';
+  const brand = typeof bottle.brand === 'string' ? bottle.brand.trim() : '';
+  const product =
+    typeof bottle.productName === 'string' ? bottle.productName.trim() : '';
+  if (brand && product) {
+    return product.toLowerCase().includes(brand.toLowerCase())
+      ? product
+      : `${brand} ${product}`;
+  }
+  return product || brand;
+}
+
 export default function InventoryView({
   ingredients,
   ownedIds,
@@ -38,9 +51,11 @@ export default function InventoryView({
   presets,
   onToggleIngredient,
   onSetLevel,
+  onDeleteCustomIngredient,
   onApplyPreset,
   onClearBar,
   onOpenScanner,
+  scannedBottles = [],
 }) {
   const [subTab, setSubTab] = useState(
     ownedIds.length > 0 ? 'stocked' : 'add'
@@ -58,6 +73,18 @@ export default function InventoryView({
     }
     return map;
   }, [ingredients, ownedSet]);
+
+  const bottlesByIngredientId = useMemo(() => {
+    const map = new Map();
+    for (const bottle of scannedBottles || []) {
+      if (!bottle?.matchedIngredientId) continue;
+      if (!map.has(bottle.matchedIngredientId)) {
+        map.set(bottle.matchedIngredientId, []);
+      }
+      map.get(bottle.matchedIngredientId).push(bottle);
+    }
+    return map;
+  }, [scannedBottles]);
 
   const bottleCount = useMemo(
     () =>
@@ -192,6 +219,17 @@ export default function InventoryView({
                     {items.map((ing) => {
                       const currentLevel =
                         inventoryMeta?.[ing.id]?.level || 'full';
+                      const matchedBottles =
+                        bottlesByIngredientId.get(ing.id) || [];
+                      const primaryBottle = matchedBottles[0] || null;
+                      const bottleLabel = primaryBottle
+                        ? [
+                            formatBottleDisplayName(primaryBottle),
+                            primaryBottle.abv,
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')
+                        : '';
 
                       return (
                         <li
@@ -199,24 +237,54 @@ export default function InventoryView({
                           className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F5EFE6] text-[#A85124]">
-                              {ing.isBottle ? (
-                                <Wine className="h-4 w-4" />
-                              ) : (
-                                <Droplets className="h-4 w-4 text-[#6B5B4D]" />
-                              )}
-                            </span>
+                            {primaryBottle?.thumbnailDataUrl ? (
+                              <img
+                                src={primaryBottle.thumbnailDataUrl}
+                                alt={bottleLabel || ing.name}
+                                className="h-9 w-9 shrink-0 rounded-lg border border-[#DDD1BF] object-cover"
+                              />
+                            ) : (
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F5EFE6] text-[#A85124]">
+                                {ing.isBottle ? (
+                                  <Wine className="h-4 w-4" />
+                                ) : (
+                                  <Droplets className="h-4 w-4 text-[#6B5B4D]" />
+                                )}
+                              </span>
+                            )}
                             <div className="min-w-0">
-                              <span className="block truncate font-medium text-[#2B2118]">
-                                {ing.name}
-                              </span>
-                              <span className="text-[11px] text-[#6B5B4D]">
-                                {ing.isBottle ? 'Bottle' : 'Mixer / Staple'}
-                              </span>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="truncate font-medium text-[#2B2118]">
+                                  {ing.name}
+                                </span>
+                                {ing.isCustom && (
+                                  <span className="rounded-full border border-[#A85124]/30 bg-[#F4E4D4] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#A85124]">
+                                    Custom
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B5B4D]">
+                                <span>
+                                  {ing.isBottle ? 'Bottle' : 'Mixer / Staple'}
+                                </span>
+                                {bottleLabel && (
+                                  <>
+                                    <span>·</span>
+                                    <span className="truncate font-medium text-[#3F6A4F]">
+                                      {bottleLabel}
+                                    </span>
+                                  </>
+                                )}
+                                {matchedBottles.length > 1 && (
+                                  <span className="rounded-full bg-[#E6EFE8] px-1.5 py-0.2 text-[10px] font-semibold text-[#3F6A4F]">
+                                    +{matchedBottles.length - 1} more
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           </div>
 
-                          {/* Level Selector + Remove */}
+                          {/* Level Selector + Remove / Delete Custom */}
                           <div className="flex items-center justify-between gap-2 sm:justify-end">
                             <div
                               className="inline-flex items-center gap-1 rounded-xl border border-[#DDD1BF] bg-[#F5EFE6] p-1"
@@ -243,15 +311,28 @@ export default function InventoryView({
                               })}
                             </div>
 
-                            <button
-                              type="button"
-                              onClick={() => onToggleIngredient(ing.id)}
-                              aria-label={`Remove ${ing.name} from inventory`}
-                              title={`Remove ${ing.name}`}
-                              className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#DDD1BF] bg-[#FCF9F4] text-[#6B5B4D] transition-colors hover:border-[#9F3A32]/50 hover:bg-[#F8E5E3] hover:text-[#9F3A32]"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
+                            {ing.isCustom && onDeleteCustomIngredient ? (
+                              <button
+                                type="button"
+                                onClick={() => onDeleteCustomIngredient(ing.id)}
+                                aria-label={`Delete custom ingredient ${ing.name}`}
+                                title={`Delete custom ingredient ${ing.name}`}
+                                className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-[#DDD1BF] bg-[#FCF9F4] px-2.5 text-xs font-semibold text-[#6B5B4D] transition-colors hover:border-[#9F3A32]/50 hover:bg-[#F8E5E3] hover:text-[#9F3A32]"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span className="hidden sm:inline">Delete</span>
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => onToggleIngredient(ing.id)}
+                                aria-label={`Remove ${ing.name} from inventory`}
+                                title={`Remove ${ing.name}`}
+                                className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#DDD1BF] bg-[#FCF9F4] text-[#6B5B4D] transition-colors hover:border-[#9F3A32]/50 hover:bg-[#F8E5E3] hover:text-[#9F3A32]"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            )}
                           </div>
                         </li>
                       );

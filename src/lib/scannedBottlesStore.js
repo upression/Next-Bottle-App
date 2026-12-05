@@ -1,3 +1,18 @@
+export {
+  DB_NAME,
+  DB_VERSION,
+  getAllBottles,
+  saveBottle,
+  saveBottles,
+  deleteBottle,
+  clearBottles,
+  getAllCustomIngredients,
+  createCustomIngredient,
+  deleteCustomIngredient,
+  exportBottleDatabase,
+  importBottleDatabase,
+} from './bottleDb.js';
+
 export const SCANNED_BOTTLES_KEY = 'next-bottle-scanned-bottles-v1';
 
 const MAX_SCANNED_BOTTLES = 50;

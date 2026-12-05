@@ -1,3 +1,5 @@
+import { normalizeBottleRecord, normalizeCustomIngredient } from './bottleDb.js';
+
 export const PROFILE_STORAGE_KEY = 'next-bottle-profile-v1';
 export const INVENTORY_META_KEY = 'next-bottle-inventory-meta-v1';
 
@@ -146,12 +148,37 @@ export function saveInventoryMeta(meta) {
 }
 
 /**
- * Export user profile, owned ingredient IDs, and inventory metadata as a pretty JSON backup string.
+ * Export user profile, owned ingredient IDs, inventory metadata, custom ingredients,
+ * and scanned bottles as a pretty JSON backup string.
  *
- * @param {{ profile?: object, ownedIds?: Iterable<string>, inventoryMeta?: object }} data
+ * @param {{
+ *   profile?: object,
+ *   ownedIds?: Iterable<string>,
+ *   inventoryMeta?: object,
+ *   customIngredients?: Array<object>,
+ *   scannedBottles?: Array<object>
+ * }} data
  * @returns {string}
  */
-export function exportBarBackup({ profile, ownedIds, inventoryMeta } = {}) {
+export function exportBarBackup({
+  profile,
+  ownedIds,
+  inventoryMeta,
+  customIngredients = [],
+  scannedBottles = [],
+} = {}) {
+  const normalizedCustom = Array.isArray(customIngredients)
+    ? customIngredients
+        .filter((c) => c && typeof c === 'object')
+        .map((c) => normalizeCustomIngredient(c))
+    : [];
+
+  const normalizedBottles = Array.isArray(scannedBottles)
+    ? scannedBottles
+        .filter((b) => b && typeof b === 'object')
+        .map((b) => normalizeBottleRecord(b))
+    : [];
+
   const payload = {
     version: 1,
     exportedAt: new Date().toISOString(),
@@ -162,13 +189,16 @@ export function exportBarBackup({ profile, ownedIds, inventoryMeta } = {}) {
       )
     ),
     inventoryMeta: sanitizeInventoryMeta(inventoryMeta),
+    customIngredients: normalizedCustom,
+    scannedBottles: normalizedBottles,
   };
   return JSON.stringify(payload, null, 2);
 }
 
 /**
  * Parse and validate a bar backup JSON string.
- * Filters ownedIds (and inventoryMeta keys) to validIdsSet if provided, and sanitizes profile/meta.
+ * Filters ownedIds (and inventoryMeta keys) to validIdsSet (plus any customIngredients
+ * included in the backup) if provided, and sanitizes profile/meta/customIngredients/scannedBottles.
  * Throws a clear Error if invalid.
  *
  * @param {string} jsonString
@@ -178,7 +208,9 @@ export function exportBarBackup({ profile, ownedIds, inventoryMeta } = {}) {
  *   exportedAt: string,
  *   profile: { displayName: string, barName: string, avatarColor: string, favoriteTags: string[] },
  *   ownedIds: string[],
- *   inventoryMeta: Record<string, { level: 'full' | 'half' | 'low', addedAt: string }>
+ *   inventoryMeta: Record<string, { level: 'full' | 'half' | 'low', addedAt: string }>,
+ *   customIngredients: Array<object>,
+ *   scannedBottles: Array<object>
  * }}
  */
 export function parseBarBackup(jsonString, validIdsSet) {
@@ -205,12 +237,42 @@ export function parseBarBackup(jsonString, validIdsSet) {
     throw new Error('Invalid backup format: missing "ownedIds" array.');
   }
 
-  const validSet =
+  const customIngredients = Array.isArray(parsed.customIngredients)
+    ? Array.from(
+        new Map(
+          parsed.customIngredients
+            .filter((c) => c && typeof c === 'object')
+            .map((c) => {
+              const norm = normalizeCustomIngredient(c);
+              return [norm.id, norm];
+            })
+        ).values()
+      )
+    : [];
+
+  const scannedBottles = Array.isArray(parsed.scannedBottles)
+    ? Array.from(
+        new Map(
+          parsed.scannedBottles
+            .filter((b) => b && typeof b === 'object')
+            .map((b) => {
+              const norm = normalizeBottleRecord(b);
+              return [norm.id, norm];
+            })
+        ).values()
+      )
+    : [];
+
+  const baseValidSet =
     validIdsSet instanceof Set
       ? validIdsSet
       : Array.isArray(validIdsSet)
         ? new Set(validIdsSet)
         : null;
+
+  const validSet = baseValidSet
+    ? new Set([...baseValidSet, ...customIngredients.map((c) => c.id)])
+    : null;
 
   const seen = new Set();
   const ownedIds = [];
@@ -229,5 +291,7 @@ export function parseBarBackup(jsonString, validIdsSet) {
     profile: sanitizeProfile(parsed.profile),
     ownedIds,
     inventoryMeta: sanitizeInventoryMeta(parsed.inventoryMeta, validSet),
+    customIngredients,
+    scannedBottles,
   };
 }

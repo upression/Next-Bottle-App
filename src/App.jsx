@@ -16,7 +16,17 @@ import {
   saveInventoryMeta,
   saveProfile,
 } from './lib/profileStore.js';
-import { loadScannedBottles } from './lib/scannedBottlesStore.js';
+import {
+  clearBottles,
+  createCustomIngredient,
+  deleteBottle,
+  deleteCustomIngredient,
+  exportBottleDatabase,
+  getAllBottles,
+  getAllCustomIngredients,
+  importBottleDatabase,
+  saveBottles,
+} from './lib/bottleDb.js';
 import NavMenu from './components/NavMenu.jsx';
 import NextBottleHero from './components/NextBottleHero.jsx';
 import NextBottleList from './components/NextBottleList.jsx';
@@ -28,23 +38,37 @@ import CocktailModal from './components/CocktailModal.jsx';
 
 const PANTRY_EXTRAS = ['lime_juice', 'lemon_juice', 'club_soda'];
 
+const BUILT_IN_IDS_SET = new Set(ingredientsData.map((i) => i.id));
+
+function loadInitialOwnedIds() {
+  // Preserve both built-in IDs and any persisted custom_* IDs until IndexedDB hydrates
+  return loadOwnedIds().filter(
+    (id) => BUILT_IN_IDS_SET.has(id) || id.startsWith('custom_')
+  );
+}
+
 export default function App() {
+  const [customIngredients, setCustomIngredients] = useState([]);
+  const [scannedBottles, setScannedBottles] = useState([]);
+
+  const allIngredients = useMemo(
+    () => [...ingredientsData, ...customIngredients],
+    [customIngredients]
+  );
+
   const validIdsSet = useMemo(
-    () => new Set(ingredientsData.map((i) => i.id)),
-    []
+    () => new Set(allIngredients.map((i) => i.id)),
+    [allIngredients]
   );
 
   const ingredientsById = useMemo(
-    () => new Map(ingredientsData.map((i) => [i.id, i])),
-    []
+    () => new Map(allIngredients.map((i) => [i.id, i])),
+    [allIngredients]
   );
 
-  const [ownedIds, setOwnedIds] = useState(() => loadOwnedIds(validIdsSet));
+  const [ownedIds, setOwnedIds] = useState(() => loadInitialOwnedIds());
   const [profile, setProfile] = useState(() => loadProfile());
   const [inventoryMeta, setInventoryMeta] = useState(() => loadInventoryMeta());
-  const [scannedCount, setScannedCount] = useState(
-    () => loadScannedBottles().length
-  );
 
   const [activeView, setActiveView] = useState('next-bottle');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,6 +79,32 @@ export default function App() {
   const [copiedShare, setCopiedShare] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
+
+  // Hydrate dynamic IndexedDB stores (bottles + custom ingredients) on mount
+  useEffect(() => {
+    let active = true;
+    Promise.all([getAllBottles(), getAllCustomIngredients()])
+      .then(([loadedBottles, loadedCustom]) => {
+        if (!active) return;
+        setScannedBottles(loadedBottles);
+        setCustomIngredients(loadedCustom);
+        const hydratedValidIds = new Set([
+          ...BUILT_IN_IDS_SET,
+          ...loadedCustom.map((c) => c.id),
+        ]);
+        setOwnedIds((prev) => {
+          const filtered = prev.filter((id) => hydratedValidIds.has(id));
+          return filtered.length === prev.length ? prev : filtered;
+        });
+      })
+      .catch(() => {
+        // Fallback safely if storage cannot be read
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     saveOwnedIds(ownedIds);
@@ -79,22 +129,22 @@ export default function App() {
   const effectiveOwnedSet = useMemo(() => {
     const set = new Set(ownedIds);
     if (assumePantry) {
-      for (const ing of ingredientsData) {
+      for (const ing of allIngredients) {
         if (ing.category === 'pantry' || PANTRY_EXTRAS.includes(ing.id)) {
           set.add(ing.id);
         }
       }
     }
     return set;
-  }, [ownedIds, assumePantry]);
+  }, [ownedIds, assumePantry, allIngredients]);
 
   const analysis = useMemo(
     () =>
-      analyzeBar(ownedIds, cocktailsData, ingredientsData, {
+      analyzeBar(ownedIds, cocktailsData, allIngredients, {
         bottlesOnly,
         assumePantry,
       }),
-    [ownedIds, bottlesOnly, assumePantry]
+    [ownedIds, allIngredients, bottlesOnly, assumePantry]
   );
 
   const showUndoToast = (message, previousOwnedIds) => {
@@ -138,15 +188,94 @@ export default function App() {
   };
 
   const handleAddIngredientById = (id) => {
-    if (!validIdsSet.has(id) || ownedSet.has(id)) return;
+    if (!id || (!validIdsSet.has(id) && !id.startsWith('custom_'))) return;
+    if (ownedSet.has(id)) return;
     const ing = ingredientsById.get(id);
     const prev = ownedIds;
-    setOwnedIds([...prev, id]);
+    setOwnedIds((curr) => (curr.includes(id) ? curr : [...curr, id]));
     ensureMetaForIds([id]);
-    showUndoToast(
-      `Added ${ing?.name || id} to your inventory`,
-      prev
+    showUndoToast(`Added ${ing?.name || id} to your inventory`, prev);
+  };
+
+  const handleCreateCustomIngredient = async (input) => {
+    const created = await createCustomIngredient(input);
+    setCustomIngredients((prev) =>
+      prev.some((c) => c.id === created.id)
+        ? prev.map((c) => (c.id === created.id ? created : c))
+        : [...prev, created].sort((a, b) => a.name.localeCompare(b.name))
     );
+    if (!ownedSet.has(created.id)) {
+      const prevOwned = ownedIds;
+      setOwnedIds((curr) =>
+        curr.includes(created.id) ? curr : [...curr, created.id]
+      );
+      ensureMetaForIds([created.id]);
+      showUndoToast(
+        `Added custom ingredient "${created.name}" to your inventory`,
+        prevOwned
+      );
+    }
+    return created;
+  };
+
+  const handleDeleteCustomIngredient = async (id) => {
+    const target = customIngredients.find((c) => c.id === id);
+    await deleteCustomIngredient(id);
+    setCustomIngredients((prev) => prev.filter((c) => c.id !== id));
+    const prevOwned = ownedIds;
+    setOwnedIds((curr) => curr.filter((item) => item !== id));
+    setInventoryMeta((prev) => {
+      if (!prev[id]) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+    if (target) {
+      showUndoToast(`Deleted custom ingredient "${target.name}"`, prevOwned);
+    }
+  };
+
+  const handleSaveScannedBottles = async (records) => {
+    const list = Array.isArray(records) ? records : [records];
+    await saveBottles(list);
+    const updated = await getAllBottles();
+    setScannedBottles(updated);
+    return updated;
+  };
+
+  const handleDeleteScannedBottle = async (id) => {
+    await deleteBottle(id);
+    const updated = await getAllBottles();
+    setScannedBottles(updated);
+  };
+
+  const handleClearScannedBottles = async () => {
+    await clearBottles();
+    setScannedBottles([]);
+  };
+
+  const handleExportBottleDatabase = async () => {
+    const json = await exportBottleDatabase();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `next-bottle-database-${dateStamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportBottleDatabase = async (jsonString) => {
+    const result = await importBottleDatabase(jsonString);
+    setScannedBottles(result.bottles);
+    setCustomIngredients(result.customIngredients);
+    return {
+      addedBottles: result.addedBottles,
+      addedIngredients: result.addedIngredients,
+    };
   };
 
   const handleSetLevel = (id, level) => {
@@ -228,7 +357,13 @@ export default function App() {
   };
 
   const handleExportBackup = () => {
-    const json = exportBarBackup({ profile, ownedIds, inventoryMeta });
+    const json = exportBarBackup({
+      profile,
+      ownedIds,
+      inventoryMeta,
+      customIngredients,
+      scannedBottles,
+    });
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -247,6 +382,27 @@ export default function App() {
     setProfile(parsed.profile);
     setOwnedIds(parsed.ownedIds);
     setInventoryMeta(parsed.inventoryMeta);
+
+    if (
+      parsed.customIngredients.length > 0 ||
+      parsed.scannedBottles.length > 0
+    ) {
+      importBottleDatabase(
+        JSON.stringify({
+          version: 1,
+          bottles: parsed.scannedBottles,
+          customIngredients: parsed.customIngredients,
+        })
+      )
+        .then((res) => {
+          setScannedBottles(res.bottles);
+          setCustomIngredients(res.customIngredients);
+        })
+        .catch(() => {
+          // Ignore DB sync error on backup restore
+        });
+    }
+
     showUndoToast(
       `Restored "${parsed.profile.barName}" (${parsed.ownedIds.length} items)`,
       prev
@@ -265,7 +421,7 @@ export default function App() {
         profile={profile}
         ownedCount={ownedIds.length}
         canMakeCount={analysis.canMake.length}
-        scannedCount={scannedCount}
+        scannedCount={scannedBottles.length}
         presets={STARTER_PRESETS}
         onApplyPreset={handleApplyPreset}
         onClearBar={handleClearBar}
@@ -309,15 +465,17 @@ export default function App() {
 
         {activeView === 'inventory' && (
           <InventoryView
-            ingredients={ingredientsData}
+            ingredients={allIngredients}
             ownedIds={ownedIds}
             ownedSet={ownedSet}
             effectiveOwnedSet={effectiveOwnedSet}
             assumePantry={assumePantry}
             inventoryMeta={inventoryMeta}
+            scannedBottles={scannedBottles}
             presets={STARTER_PRESETS}
             onToggleIngredient={handleToggleIngredient}
             onSetLevel={handleSetLevel}
+            onDeleteCustomIngredient={handleDeleteCustomIngredient}
             onApplyPreset={handleApplyPreset}
             onClearBar={handleClearBar}
             onOpenScanner={() => setActiveView('scan')}
@@ -326,11 +484,19 @@ export default function App() {
 
         {activeView === 'scan' && (
           <ScanBottleView
-            ingredients={ingredientsData}
+            ingredients={allIngredients}
             ingredientsById={ingredientsById}
+            cocktails={cocktailsData}
             ownedSet={ownedSet}
+            effectiveOwnedSet={effectiveOwnedSet}
+            bottles={scannedBottles}
             onAddIngredientById={handleAddIngredientById}
-            onQueueCountChange={setScannedCount}
+            onCreateCustomIngredient={handleCreateCustomIngredient}
+            onSaveBottles={handleSaveScannedBottles}
+            onDeleteBottle={handleDeleteScannedBottle}
+            onClearBottles={handleClearScannedBottles}
+            onImportDatabase={handleImportBottleDatabase}
+            onExportDatabase={handleExportBottleDatabase}
           />
         )}
 
@@ -338,7 +504,7 @@ export default function App() {
           <ProfileView
             profile={profile}
             onUpdateProfile={setProfile}
-            ingredients={ingredientsData}
+            ingredients={allIngredients}
             ownedSet={ownedSet}
             ownedCount={ownedIds.length}
             canMakeCount={analysis.canMake.length}

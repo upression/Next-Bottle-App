@@ -146,21 +146,21 @@ export default function NavMenu({
         <button
           type="button"
           onClick={() => handleNavClick('next-bottle')}
-          className="flex min-w-0 items-center gap-2.5 text-left focus:outline-none"
+          className="flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
         >
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DDD1BF] bg-[#EDE4D6] text-[#A85124] shadow-xs">
             <Wine className="h-5 w-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-serif text-lg font-bold leading-tight tracking-tight text-[#2B2118] sm:text-xl">
+              <span className="whitespace-nowrap font-serif text-lg font-bold leading-tight tracking-tight text-[#2B2118] sm:text-xl">
                 Next Bottle
               </span>
-              <span className="hidden rounded-full border border-[#DDD1BF] bg-[#EDE4D6]/80 px-2 py-0.5 text-[11px] font-medium text-[#6B5B4D] md:inline-block">
+              <span className="hidden whitespace-nowrap rounded-full border border-[#DDD1BF] bg-[#EDE4D6]/80 px-2 py-0.5 text-[11px] font-medium text-[#6B5B4D] md:inline-block lg:hidden">
                 {activeItem.label}
               </span>
             </div>
-            <p className="truncate text-[11px] font-medium text-[#6B5B4D]">
+            <p className="max-w-[140px] truncate text-[11px] font-medium text-[#6B5B4D] xl:max-w-[180px]">
               {profile?.barName || 'My Home Bar'}
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function NavMenu({
         {/* Desktop Quick Nav (lg+) */}
         <nav
           aria-label="Primary sections"
-          className="hidden items-center gap-1 rounded-xl border border-[#DDD1BF] bg-[#EDE4D6]/65 p-1 lg:flex"
+          className="hidden shrink-0 items-center gap-1 rounded-xl border border-[#DDD1BF] bg-[#EDE4D6]/65 p-1 lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -187,14 +187,14 @@ export default function NavMenu({
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all xl:px-3 ${
                   isActive
                     ? 'bg-[#FCF9F4] text-[#2B2118] shadow-xs ring-1 ring-[#DDD1BF]'
                     : 'text-[#6B5B4D] hover:bg-[#FCF9F4]/60 hover:text-[#2B2118]'
                 }`}
               >
                 <Icon
-                  className={`h-3.5 w-3.5 ${
+                  className={`h-3.5 w-3.5 shrink-0 ${
                     isActive ? 'text-[#A85124]' : 'text-[#6B5B4D]'
                   }`}
                 />
@@ -234,7 +234,7 @@ export default function NavMenu({
             >
               {initials}
             </span>
-            <span className="hidden max-w-[100px] truncate text-xs font-semibold text-[#2B2118] sm:inline">
+            <span className="hidden max-w-[100px] truncate whitespace-nowrap text-xs font-semibold text-[#2B2118] xl:inline">
               {profile?.displayName || 'Home Bartender'}
             </span>
           </button>
@@ -246,7 +246,7 @@ export default function NavMenu({
             aria-expanded={menuOpen}
             aria-haspopup="menu"
             aria-label="Open navigation menu"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
               menuOpen
                 ? 'border-[#2B2118] bg-[#2B2118] text-[#FCF9F4]'
                 : 'border-[#DDD1BF] bg-[#EDE4D6] text-[#2B2118] hover:border-[#CBBBA3] hover:bg-[#E5D9C7]'
